@@ -395,6 +395,7 @@ body.out .login{display:flex;flex-direction:column;align-items:center;justify-co
 
 <script>
 const $=id=>document.getElementById(id);
+const me=()=>{try{return JSON.parse(localStorage.getItem('pinax_me')||sessionStorage.getItem('pinax_me')||'null')}catch(e){return null}};
 const LOGO=`<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lgx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#6D3FD4"/></linearGradient></defs><rect width="100" height="100" rx="22.46" fill="url(#lgx)"/><g transform="translate(19 19) scale(.62)" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"><path d="M81.51 44.44A32 32 0 0 1 70.99 74.15"/><path d="M62.50 79.46A32 32 0 0 1 31.19 75.89"/><path d="M24.11 68.81A32 32 0 0 1 20.54 37.50"/><path d="M25.85 29.01A32 32 0 0 1 55.56 18.49"/></g><circle cx="64.03" cy="35.97" r="4.71" fill="#FF9EC6"/></svg>`;
 document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=LOGO);
 const IC={
@@ -709,7 +710,6 @@ addEventListener('scroll',()=>$('hdr').classList.toggle('scrolled',scrollY>8),{p
 render();
 playOpening();
 /* 로그인 · 가입 (시험 모드: 이 브라우저에만 저장) */
-const me=()=>{try{return JSON.parse(localStorage.getItem('pinax_me')||sessionStorage.getItem('pinax_me')||'null')}catch(e){return null}};
 function paintMe(){
  const m=me();
  document.body.classList.toggle('out',!m);
