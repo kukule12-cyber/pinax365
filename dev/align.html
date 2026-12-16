@@ -23,7 +23,7 @@ const APPS = [
   { id: 'schola', repo: 'schola365', css: ['app.css'], home: 'pg-home' },
   { id: 'lexio', repo: 'lexio365', css: [], home: 'pg-home' },
   { id: 'pinax', repo: 'pinax365', css: [], home: 'pg-home' },
-  { id: 'opus', repo: 'pinax365', file: qs.get('opusf') || 'dev/opus.html', br: 'align-ui', css: [], home: 'pg-home in-app', other: 'in-app', opus: true },
+  { id: 'opus', repo: 'pinax365', file: qs.get('opusf') || 'dev/opus.html', br: qs.get('opusb') || 'align-ui', css: [], home: 'pg-home in-app', other: 'in-app', opus: true },
 ].filter((a) => !qs.get('apps') || qs.get('apps').split(',').includes(a.id));
 // 오퍼스 '지금' 카드: 실제 화면과 같은 짜임(시계·날짜·상태 + 날씨, 아래에 다음 교시)
 const OPUS_HERO = '<article class="tile hero" id="tNow"><div class="now-l has-wx">' + WX + '<div class="lbl">지금</div><div class="clock">16:41</div><div class="now-date">2026년 12월 16일 수요일</div><div class="now-st"><b>방과 후</b></div></div></article>';
