@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--
-  pinax365 — 학생 산출물 보드 · 버전: 2.0.0
+  pinax365 — 학생 산출물 보드 · 버전: 2.1.0
   제작자: 김동규 (kukule12@gmail.com) · © 2026 김동규. All rights reserved.
   schola365·lexio365와 같은 틀·디자인 토큰, 보라, 고리 네 조각 (네 번째 앱)
 -->
@@ -17,10 +17,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="pinax365">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest?v=200">
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=200">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=200">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=200">
+<link rel="manifest" href="manifest.webmanifest?v=210">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=210">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=210">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=210">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" href="wordmark.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -813,7 +813,7 @@ function paintClock(){
 setInterval(paintClock,10000);
 /* ───────── 서버 연결 ───────── */
 const API=window.PINAX_API||'https://script.google.com/macros/s/AKfycbxoDjqjadm1zFpDmb9g_oq6W8dhMESMpYuFyihNEoyZiInNn6Lcnb7hPYiQzegY6hHPYQ/exec';
-const APP_VERSION='2.0.0';
+const APP_VERSION='2.1.0';
 const ST={get:k=>{try{return localStorage.getItem(k)??sessionStorage.getItem(k)}catch(e){return null}},
  set:(k,v,keep=true)=>{try{(keep?localStorage:sessionStorage).setItem(k,v)}catch(e){}},
  del:k=>{try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}}};
