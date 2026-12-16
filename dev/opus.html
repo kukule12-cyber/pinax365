@@ -1669,8 +1669,10 @@ body.hfit #tNow{padding:1.05rem 1.4rem}
 .wx-t,body.hfit #tNow .wx-t{font-size:2.6rem;font-weight:700}
 .wx-d{font-size:.92rem;font-weight:650}
 .wx-r{gap:.55rem;font-size:.82rem;font-weight:600}
-#tNow .clock{font-size:3.6rem}
-body.hfit #tNow .clock{font-size:clamp(2.6rem,3.6vw,3.6rem)}
+#tNow .clock{font-size:clamp(2.6rem,5vw,3.6rem)}
+@media (min-height:781px){body.hfit #tNow .clock{font-size:clamp(2.6rem,5vw,3.6rem)}}
+body.hfit .hdr{padding-bottom:.5rem}
+@media (min-width:681px){.main>.page{padding-top:.2rem}}
 @media (min-width:681px) and (max-width:900px){
   .page.p-home{grid-template-areas:"now now" "st st" "tt tt" "hside hside"}
 }
@@ -1683,7 +1685,6 @@ body.hfit #tNow .clock{font-size:clamp(2.6rem,3.6vw,3.6rem)}
   .main>.page{padding-top:.8rem}
   .page.p-home{grid-template-areas:"now" "st" "tt" "hside" "meet"}
   #tNow{padding:1.15rem 1.2rem}
-  #tNow .clock{font-size:2.6rem}
   .wx-ic{width:2.5rem;height:2.5rem} .wx-t{font-size:2.05rem} .wx-r{gap:.4rem;font-size:.76rem} .wx-d{font-size:.82rem}
   .tabbar{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:0 max(.5rem,env(safe-area-inset-left)) calc(env(safe-area-inset-bottom) / 2) max(.5rem,env(safe-area-inset-right))}
   .tab{display:flex;align-items:center;justify-content:center;height:var(--tabbar-h);min-height:0;padding:0}
