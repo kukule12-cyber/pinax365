@@ -1,6 +1,6 @@
 /* pinax365 서비스워커 — 앱 껍데기 캐시 (날씨는 네트워크 우선) */
-const CACHE = 'pinax365-v5';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon-32.png', 'wordmark.woff2'];
+const CACHE = 'pinax365-1.1.0';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png', 'favicon-32.png', 'wordmark.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <!--
-  pinax365 — 학생 산출물 보드 (프로토타입)
+  pinax365 — 학생 산출물 보드 · 버전: 1.1.0
+  제작자: 김동규 (kukule12@gmail.com) · © 2026 김동규. All rights reserved.
   schola365·lexio365와 같은 틀·디자인 토큰, 보라, 고리 네 조각 (네 번째 앱)
 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,10 +17,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="pinax365">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest?v=110">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=110">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=110">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=110">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" href="wordmark.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -78,7 +79,7 @@ select.inp{-webkit-appearance:none;appearance:none;padding-right:2.2rem;backgrou
 .nv:hover{background:var(--fill)}
 .nv .ic{width:1.15em;height:1.15em;color:var(--accent)}
 .nv.on{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
-.nv .cnt{margin-left:auto;background:var(--dot);color:#5b1030;border-radius:99px;font-size:.72rem;font-weight:700;padding:.05rem .5rem}
+.nv .cnt{margin-left:auto;min-width:1.3rem;height:1.3rem;padding:0 .35rem;border-radius:99px;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;display:grid;place-items:center}
 .side-foot{margin-top:auto;padding-top:.6rem;border-top:1px solid var(--line);display:grid;gap:2px}
 .acct{display:flex;align-items:center;gap:.6rem;padding:.55rem .6rem;border-radius:14px;background:var(--row);min-width:0;margin-bottom:.35rem;width:100%;border:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .acct:hover{background:var(--row-h)}
@@ -171,10 +172,10 @@ select.inp{-webkit-appearance:none;appearance:none;padding-right:2.2rem;backgrou
 .stu{display:flex;align-items:center;gap:.6rem;background:var(--row);border-radius:14px;padding:.65rem .8rem;font-weight:600;font-size:.9rem}
 .stu small{display:block;color:var(--muted);font-weight:500;font-size:.76rem}
 .stu.miss{opacity:.55}
-.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:12.5px;color:#86868b;text-align:center;padding:1.2rem 16px 1.6rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:12.5px;color:#a1a1a6;text-align:center;padding:1.2rem 16px 1.6rem}
 .foot a{color:inherit;text-decoration:none}
 .terms-link{border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.main>.foot{justify-content:flex-start;text-align:left;padding:1rem 1.5rem 1.4rem 1.2rem}
+.main>.foot{justify-content:center;text-align:center;padding:1rem 1.5rem 1.4rem}
 .tabbar{display:none}
 .toast{position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,1rem);background:rgba(30,30,32,.86);color:#fff;padding:.7rem 1.15rem;border-radius:12px;font-weight:600;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s var(--ease);z-index:300;max-width:calc(100vw - 2rem);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -222,7 +223,6 @@ body.out .login{display:flex;flex-direction:column;align-items:center;justify-co
 .cover .wm{margin:0;font-family:"pinax365 Wordmark","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:800;font-size:clamp(34px,10.5vw,46px);line-height:1.05;letter-spacing:-.5px;color:#4A2E96;opacity:0}
 .cover .wm span{color:#7C5CD6;font-weight:500}
 .cover .sub{margin:0;font-size:clamp(13px,3.6vw,15px);font-weight:400;line-height:1.5;color:#554B63;opacity:0}
-.skip{position:fixed;right:18px;bottom:calc(16px + env(safe-area-inset-bottom));border:0;background:none;color:var(--muted);font-size:13px;cursor:pointer}
 @media (prefers-reduced-motion: reduce){
  .cover{transition:opacity .2s}
  .dlg,.btn,.tool,.post,.fab,.toast{transition:opacity .15s!important;transform:none!important}
@@ -265,6 +265,18 @@ body.out .login{display:flex;flex-direction:column;align-items:center;justify-co
 }
 @media (max-width:380px){.tools{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:360px){.wx-r{display:none}}
+/* 이용약관 (schola365·lexio365와 같은 문구 순서) */
+.foot a:hover,.terms-link:hover{color:var(--accent-text)}
+.dlg.terms{gap:.4rem;width:min(560px,100%)}
+.dlg-h{display:flex;align-items:center;gap:.6rem;margin-bottom:.2rem}
+.dlg-h h2{flex:1}
+.x-btn{display:grid;place-items:center;width:var(--h);height:var(--h);border:0;border-radius:var(--r-btn);background:none;color:var(--muted);cursor:pointer;flex:none}
+.x-btn:hover{background:var(--fill)}
+.terms .t-sub{margin:0;font-size:.85rem;color:var(--muted)}
+.terms h4{margin:.6rem 0 0;font-size:.95rem;font-weight:700}
+.terms p{margin:0;font-size:.9rem;color:var(--muted);line-height:1.6}
+.login-card{animation:pop .45s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
 </style>
 </head>
 <body>
@@ -289,7 +301,6 @@ body.out .login{display:flex;flex-direction:column;align-items:center;justify-co
     </svg>
     <div class="otx"><p class="wm" id="owm">pinax<span>365</span></p><p class="sub" id="osub">학생 산출물 보드</p></div>
   </div>
-  <button class="skip" id="skip">건너뛰기</button>
 </div>
 
 
@@ -318,13 +329,15 @@ body.out .login{display:flex;flex-direction:column;align-items:center;justify-co
   <footer class="foot">
     <span>제작자: 김동규</span>
     <span>E-mail: <a href="mailto:kukule12@gmail.com">kukule12@gmail.com</a></span>
+    <button class="terms-link" data-terms>이용약관</button>
     <span>© 2026 김동규. All rights reserved.</span>
+    <span class="ver-txt"></span>
   </footer>
 </main>
 <aside class="side" aria-label="메뉴">
   <button class="side-brand" data-view="home" aria-label="처음 화면으로">
     <span data-logo></span>
-    <span><b>pinax365</b><small>학생 산출물 보드</small></span>
+    <span><b>pinax<i>365</i></b><small>학생 산출물 보드</small></span>
   </button>
   <nav id="sideHome"></nav>
   <div class="side-sec">담벼락</div>
@@ -349,11 +362,11 @@ body.out .login{display:flex;flex-direction:column;align-items:center;justify-co
   </header>
   <main class="page" id="page"></main>
   <footer class="foot">
-    <span>제작자: 김동규</span>
+    <span>제작자: <b>김동규</b></span>
     <span>E-mail: <a href="mailto:kukule12@gmail.com">kukule12@gmail.com</a></span>
+    <button class="terms-link" id="termsBtn" data-terms>이용약관</button>
     <span>© 2026 김동규. All rights reserved.</span>
-    <button class="terms-link" id="termsBtn">이용약관</button>
-    <span>프로토타입</span>
+    <span id="footVer"></span>
   </footer>
 </div>
 
@@ -390,6 +403,23 @@ body.out .login{display:flex;flex-direction:column;align-items:center;justify-co
     <div class="pnav">
       <button id="pPrev">이전</button><button id="pClose">닫기</button><button id="pNext">다음</button>
     </div>
+  </div>
+</div>
+
+
+<!-- 이용약관 -->
+<div class="ov" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+  <div class="dlg terms">
+    <div class="dlg-h"><h2 id="termsTitle">이용약관</h2><button type="button" class="x-btn" id="termsX" aria-label="닫기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="t-sub">pinax365 · 시행일 2026년 12월 14일</p>
+    <h4>제1조 (목적)</h4><p>이 웹앱은 김동규가 학교 교육 활동에서 학생 산출물을 모으고 전시하는 일을 돕기 위해 만든 도구입니다. 이 약관은 웹앱을 쓰는 데 필요한 기본 규칙을 정합니다.</p>
+    <h4>제2조 (이용 대상)</h4><p>제작자가 주소(링크)를 알려 준 교직원과 학생이 교육 목적으로 쓸 수 있습니다.</p>
+    <h4>제3조 (저작권)</h4><p>① 화면 디자인, 코드, 내용에 대한 권리는 제작자에게 있습니다. ② 제작자의 허락 없이 복제, 수정, 배포하거나 상업적으로 이용할 수 없습니다. ③ 허락을 받아 쓰는 경우 출처(제작자: 김동규)를 밝혀야 합니다. ④ 학생이 올린 작품의 권리는 그 학생에게 있습니다.</p>
+    <h4>제4조 (개인정보)</h4><p>① 기능에 꼭 필요한 최소한의 정보만 받습니다. ② 입력한 정보와 올린 작품은 제작자의 구글 계정(구글 시트·드라이브)에 저장되며 이 웹앱의 목적 외에는 쓰지 않습니다. 서버에 연결하기 전 시험 모드에서는 이 브라우저에만 저장됩니다. ③ 주민등록번호, 건강 정보 같은 민감한 정보는 입력하지 마세요. ④ 저장된 정보는 목적을 다 이루면(예: 학년도가 끝나면) 지웁니다.</p>
+    <h4>제5조 (이용자가 지킬 일)</h4><p>① 다른 사람의 정보를 허락 없이 입력하지 않습니다. ② 다른 사람을 비방하거나 불쾌하게 하는 내용을 쓰지 않습니다. ③ 웹앱이 정상적으로 작동하지 못하게 방해하지 않습니다.</p>
+    <h4>제6조 (책임의 한계)</h4><p>이 웹앱은 무료로, 있는 그대로 제공됩니다. 프로그램 오류, 구글 서비스 장애, 이용자의 잘못된 사용으로 생긴 문제에 대해 제작자의 책임은 제한될 수 있습니다. 중요한 자료는 따로 저장해 두세요.</p>
+    <h4>제7조 (변경과 중단)</h4><p>제작자는 필요할 때 웹앱이나 이 약관을 바꾸거나 운영을 멈출 수 있으며, 가능하면 미리 알립니다.</p>
+    <h4>제8조 (문의)</h4><p>궁금한 점은 kukule12@gmail.com 으로 보내 주세요.</p>
   </div>
 </div>
 
@@ -440,7 +470,7 @@ function frame(p){
 }
 let run=0;
 function playOpening(){
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){frame(92);cover.classList.add('hide');setTimeout(()=>cover.hidden=true,250);return}
+ // schola365·lexio365처럼 기기의 '동작 줄이기'와 상관없이 늘 전체 움직임을 보여 줘요
  const me=++run;cover.hidden=false;cover.classList.remove('hide');frame(0);
  let last=0,vt=0;
  const step=now=>{if(me!==run)return;const dt=last?Math.min(64,now-last):0;last=now;vt+=dt;
@@ -646,6 +676,15 @@ $('submitBtn').onclick=openSubmit;
 $('fab').onclick=openSubmit;
 $('cancelBtn').onclick=closeSubmit;
 $('ov').onclick=e=>{if(e.target.id==='ov')closeSubmit()};
+const APP_VERSION='1.1.0';
+document.querySelectorAll('#footVer,.ver-txt').forEach(el=>el.textContent='v'+APP_VERSION);
+function openTerms(){lastFocus=document.activeElement;$('termsModal').classList.add('open');setTimeout(()=>$('termsX').focus(),60)}
+function closeTerms(){if(!$('termsModal').classList.contains('open'))return;$('termsModal').classList.remove('open');if(lastFocus)lastFocus.focus()}
+document.querySelectorAll('[data-terms]').forEach(b=>b.addEventListener('click',openTerms));
+$('termsX').onclick=closeTerms;
+$('termsModal').onclick=e=>{if(e.target.id==='termsModal')closeTerms()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTerms()});
+
 $('submitForm').onsubmit=e=>{
  e.preventDefault();
  works.unshift({board:curBoard,name:$('fName').value,title:$('fTitle').value.trim(),
