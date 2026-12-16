@@ -1,5 +1,5 @@
 /* pinax365 서비스워커 — 앱 껍데기 캐시 (서버·날씨는 늘 네트워크) */
-const CACHE = 'pinax365-2.0.0';
+const CACHE = 'pinax365-2.1.0';
 const KEEP = ['pinax-img']; // 작품 사진은 앱이 따로 보관해요
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png', 'favicon-32.png', 'wordmark.woff2'];
 self.addEventListener('install', e => {
