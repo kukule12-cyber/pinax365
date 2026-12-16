@@ -46,7 +46,7 @@ async function build(app) {
   return (page) => {
     const pageInner = (row ? '' : (page === 'home' ? WIDE : '')) + (page === 'home' ? HERO : '') + TILE + TILE;
     const body = `<div class="main">${hdr.outerHTML}${rowHtml}<main class="page" id="page">${pageInner}</main><footer class="foot">푸터</footer></div>${tabbar.outerHTML}`;
-    return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><base href="https://raw.githubusercontent.com/kukule12-cyber/${app.repo}/${br}/"><meta name="viewport" content="width=device-width,initial-scale=1">${links}<style>${css}\n.side{display:none}</style></head><body class="${page === 'home' ? app.home : 'pg-other'} slides-on">${body}</body></html>`;
+    return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><base href="https://raw.githubusercontent.com/kukule12-cyber/${app.repo}/${br}/"><meta name="viewport" content="width=device-width,initial-scale=1">${links}<style>${css}\n.side{display:none}html{scrollbar-width:none}::-webkit-scrollbar{display:none}</style></head><body class="${page === 'home' ? app.home : 'pg-other'} slides-on">${body}</body></html>`;
   };
 }
 const R = (el) => { if (!el) return null; const s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden') return null; const b = el.getBoundingClientRect(); if (!b.width && !b.height) return null; return b; };
