@@ -1653,6 +1653,9 @@ body.fab-on .fab-b .ic{transform:rotate(45deg)}
   .sj-top>[data-k="sjChe"]{grid-column:4/7;grid-row:1}
   .sj-top>[data-k="sjFrom"]{grid-column:1/5;grid-row:2}
   .sj-top>[data-k="sjSave"]{grid-column:5/7;grid-row:2}
+}
+@media (min-width:681px) and (max-width:960px){.sj-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media (max-width:960px){
   .sj-list{gap:.6rem}
   .sj-hd{display:none!important}
   .sj-r{position:relative;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem .55rem;align-items:end;padding:.8rem .8rem .85rem;border-radius:16px;background:var(--row);box-shadow:inset 0 0 0 1px var(--line)}
