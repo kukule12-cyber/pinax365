@@ -1604,7 +1604,8 @@ body.fab-on .fab-b .ic{transform:rotate(45deg)}
   .hm-cap b{color:var(--text);font-weight:600}
   .hrs-m{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;font-size:.9rem}
   .hrs-m .hm-c0{width:30%}
-  .hrs-m th,.hrs-m td{padding:.5rem .15rem;text-align:center;border-bottom:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
+  .hrs-m th,.hrs-m td{padding:.5rem .1rem;text-align:center;border-bottom:1px solid var(--line);min-width:0;white-space:nowrap}
+  .hrs-m tbody th{white-space:normal;overflow-wrap:anywhere}
   .hrs-m thead th{font-size:.76rem;font-weight:600;color:var(--muted);background:var(--row);padding-top:.55rem;padding-bottom:.55rem}
   .hrs-m thead th:first-child{border-top-left-radius:12px;text-align:left;padding-left:.6rem}
   .hrs-m thead th:last-child{border-top-right-radius:12px}
@@ -1618,7 +1619,16 @@ body.fab-on .fab-b .ic{transform:rotate(45deg)}
   .hrs-m tr.hm-g th{font-size:.74rem;font-weight:700;color:var(--muted);padding-top:.7rem;padding-bottom:.3rem;letter-spacing:.02em}
   .hrs-m tr.hm-sum th,.hrs-m tr.hm-sum td{font-weight:700;background:var(--row);border-bottom:0}
   .hrs-m tr.hm-sum th{border-bottom-left-radius:12px}
+  .hrs-m .h-edit{white-space:nowrap}
   .hrs-m tr.hm-sum td:last-child{border-bottom-right-radius:12px}
+}
+@media (max-width:360px){
+  .hrs-m{font-size:.8rem;letter-spacing:-.02em}
+  .hrs-m .hm-c0{width:25%}
+  .hrs-m thead th{font-size:.7rem}
+  .hrs-m thead th:first-child,.hrs-m tbody th{padding-left:.4rem}
+  .hrs-m tbody th{font-size:.8rem}
+  .hrs-m .h-edit .ic{display:none}
 }
 @media (max-width:680px){
   .tbl.ls-t td.ls-when{flex:0 0 auto;width:auto;display:flex;gap:.4rem;align-items:baseline;margin:0 .6rem .1rem 0}
