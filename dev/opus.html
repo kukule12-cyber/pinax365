@@ -1609,8 +1609,8 @@ body:has(.ls-selbar:not([hidden])) .fab{display:none}
 @media (min-width:681px) and (max-width:1100px){
   .hdr{flex-wrap:nowrap}
   .hdr .top-actions{margin-left:auto;flex-wrap:nowrap;align-items:center;gap:.6rem}
-  body:not(.pg-home) .hdr .top-actions .sbar.hs{display:inline-flex;order:0;width:clamp(12rem,32vw,20rem);min-height:2.45rem;height:2.45rem;padding:0 .9rem;gap:.5rem;justify-content:flex-start;border-radius:var(--r-btn);background:var(--glass);box-shadow:0 0 0 1px var(--line) inset}
-  body:not(.pg-home) .hdr .top-actions .sbar.hs .sbar-t{display:block;color:var(--muted);opacity:.42}
+  .hdr .top-actions .sbar.hs{display:inline-flex;order:0;width:clamp(12rem,32vw,20rem);min-height:2.45rem;height:2.45rem;padding:0 .9rem;gap:.5rem;justify-content:flex-start;border-radius:var(--r-btn);background:var(--glass);box-shadow:0 0 0 1px var(--line) inset}
+  .hdr .top-actions .sbar.hs .sbar-t{display:block;color:var(--muted);opacity:.42}
   .hdr .top-actions .sbar.hs kbd{display:none}
   .hdr .top-actions .brand,.hdr .top-actions .me-b{order:1}
 }
@@ -1648,6 +1648,49 @@ body.hfit.in-app .foot{padding:.45rem 4.8rem .45rem 0}
   .fab{bottom:calc(var(--tabbar-h) + 1rem + env(safe-area-inset-bottom))}
   .in-app .foot{margin:0 16px calc(var(--tabbar-h) + 1rem + env(safe-area-inset-bottom));padding:.4rem 4.3rem 0 0}
 }
+
+/* =====================================================================
+   v3.14 네 앱 공통 틀 — schola365·lexio365·pinax365와 같은 크기·배열
+   머리말(높이·로고·이름), 검색창(휴대폰은 머리말 아래 검색 줄, 모든 화면),
+   '지금' 카드의 날씨 칸, 아래 메뉴 줄
+   ===================================================================== */
+.hdr{gap:.6rem;min-height:calc(3.6rem + var(--sa-top));padding:calc(.7rem + var(--sa-top)) 1.5rem .5rem 1.2rem}
+.top-brand{font-size:1rem;gap:.55rem;line-height:1.25}
+.top-brand .tb-ic{display:block;overflow:visible;flex:none;width:round(2.3rem,1px);height:round(2.3rem,1px)}
+.top-brand .tb-n{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.top-brand .tb-s{display:block;font-size:.72rem;font-weight:600;line-height:1.25;margin-top:.12rem;white-space:nowrap}
+.hdr .top-actions .sbar.hs{flex:1 1 auto;min-width:0;height:2.45rem;min-height:2.45rem}
+.sbar-row{display:none}
+.page.p-home{grid-template-areas:"now hside" "st hside" "tt hside"}
+#tNow{padding:1.4rem 1.6rem}
+body.hfit #tNow{padding:1.05rem 1.4rem}
+.wx{gap:.3rem;padding-left:0}
+.wx-ic,body.hfit #tNow .wx-ic{width:3.1rem;height:3.1rem}
+.wx-t,body.hfit #tNow .wx-t{font-size:2.6rem;font-weight:700}
+.wx-d{font-size:.92rem;font-weight:650}
+.wx-r{gap:.55rem;font-size:.82rem;font-weight:600}
+#tNow .clock{font-size:3.6rem}
+body.hfit #tNow .clock{font-size:clamp(2.6rem,3.6vw,3.6rem)}
+@media (min-width:681px) and (max-width:900px){
+  .page.p-home{grid-template-areas:"now now" "st st" "tt tt" "hside hside"}
+}
+@media (max-width:680px){
+  .hdr{gap:.6rem;flex-wrap:nowrap;min-height:calc(3.4rem + var(--sa-top));padding:calc(.55rem + var(--sa-top)) 16px .45rem}
+  .hdr .top-brand{display:flex;order:-2;flex:0 1 auto;min-width:0;min-height:2.6rem;margin-right:auto}
+  .hdr .top-actions .hs-m,body:not(.pg-home) .hdr .top-actions .hs-m{display:none!important}
+  .sbar-row{display:block;padding:.2rem 16px 0}
+  .sbar-row .sbar.wide{display:flex;width:100%;min-height:3rem!important}
+  .main>.page{padding-top:.8rem}
+  .page.p-home{grid-template-areas:"now" "st" "tt" "hside" "meet"}
+  #tNow{padding:1.15rem 1.2rem}
+  #tNow .clock{font-size:2.6rem}
+  .wx-ic{width:2.5rem;height:2.5rem} .wx-t{font-size:2.05rem} .wx-r{gap:.4rem;font-size:.76rem} .wx-d{font-size:.82rem}
+  .tabbar{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:0 max(.5rem,env(safe-area-inset-left)) calc(env(safe-area-inset-bottom) / 2) max(.5rem,env(safe-area-inset-right))}
+  .tab{display:flex;align-items:center;justify-content:center;height:var(--tabbar-h);min-height:0;padding:0}
+  .tab .ic{display:block;width:1.4rem;height:1.4rem}
+  .tab.on::after{left:50%;margin-left:-2px;top:calc(50% + .7rem + 3px);bottom:auto;width:4px;height:4px;border-radius:50%}
+}
+@media (max-width:360px){.top-brand .tb-n{font-size:1.2rem}.wx-r{display:none}}
 </style></head><body><header class="hdr">
       <button class="top-brand" data-act="brandHome" title="처음 화면으로"><svg class="tb-ic" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6AA6FF"/><stop offset="1" stop-color="#1D5FD6"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#tbg)"/><g transform="translate(19 19) scale(.62)"><path d="M81.51 44.44A32 32 0 1 1 55.56 18.49" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><circle cx="72.63" cy="27.37" r="7.6" fill="#34E27A"/></g></svg><span class="tb-t"><span class="tb-n">opus365</span><span class="tb-s" id="pgLbl"></span></span></button>
       <div class="top-actions">
@@ -1656,7 +1699,7 @@ body.hfit.in-app .foot{padding:.45rem 4.8rem .45rem 0}
         <button class="btn icon hs-m" data-act="search" aria-label="검색"><span data-ic="search"></span></button>
         <button class="me-b" id="hdrMe" data-act="settings" aria-label="내 계정 · 설정" hidden></button>
       </div>
-    </header><nav class="tabbar" aria-label="메뉴">
+    </header><div class="sbar-row"><button class="sbar wide" data-act="search" aria-label="검색 (Ctrl+K)"><span data-ic="search"></span><span class="sbar-t">검색</span><kbd>Ctrl K</kbd></button></div><nav class="tabbar" aria-label="메뉴">
     <button class="tab" data-act="page" data-p="home" aria-label="요약" title="요약"><span data-ic="home"></span>요약</button>
     <button class="tab" data-act="page" data-p="tt" aria-label="시간표" title="시간표"><span data-ic="table"></span>시간표</button>
     <button class="tab" data-act="page" data-p="cal" aria-label="일정" title="일정"><span data-ic="cal"></span>일정</button>

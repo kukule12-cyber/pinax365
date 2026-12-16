@@ -47,11 +47,11 @@ async function build(app) {
   const me = hdr.querySelector('.me-b,#hdrMe'); if (me && !me.innerHTML.trim()) me.innerHTML = '<span class="av-me">김</span>';
   const pgT = hdr.querySelector('.pg-t'); if (pgT) pgT.innerHTML = '<span>처음</span>';
   const rowHtml = row ? fix(row.cloneNode(true)).outerHTML : '';
-  return (page) => {
+  return (page, w) => {
     const pageInner = (row ? '' : (page === 'home' ? WIDE : '')) + (page === 'home' ? (app.opus ? OPUS_HERO : HERO) : '') + TILE + TILE;
     const pg = app.opus ? `<section class="page${page === 'home' ? ' p-home' : ''}" id="page">${pageInner}</section>` : `<main class="page" id="page">${pageInner}</main>`;
     const body = `<div class="main">${hdr.outerHTML}${rowHtml}${pg}<footer class="foot">푸터</footer></div>${tabbar.outerHTML}`;
-    return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><base href="https://raw.githubusercontent.com/kukule12-cyber/${app.repo}/${br}/"><meta name="viewport" content="width=device-width,initial-scale=1">${links}<style>${css}\n.side{display:none}html{scrollbar-width:none}::-webkit-scrollbar{display:none}</style></head><body class="${page === 'home' ? app.home : 'pg-other ' + (app.other || '')} slides-on">${body}</body></html>`;
+    return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><base href="https://raw.githubusercontent.com/kukule12-cyber/${app.repo}/${br}/"><meta name="viewport" content="width=device-width,initial-scale=1">${links}<style>${css}\n.side{display:none}html{scrollbar-width:none}::-webkit-scrollbar{display:none}</style></head><body class="${page === 'home' ? app.home : 'pg-other ' + (app.other || '')}${app.opus && page === 'home' && w >= 1101 ? ' hfit' : ''} slides-on">${body}</body></html>`;
   };
 }
 const R = (el) => { if (!el) return null; const s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden') return null; const b = el.getBoundingClientRect(); if (!b.width && !b.height) return null; return b; };
@@ -100,7 +100,7 @@ function measure(win) {
     for (const page of PAGES) for (const w of WIDTHS) {
       const res = {};
       for (const a of APPS) {
-        const f = document.createElement('iframe'); f.width = w; f.height = 700; f.srcdoc = builders[a.id](page);
+        const f = document.createElement('iframe'); f.width = w; f.height = 700; f.srcdoc = builders[a.id](page, w);
         document.getElementById('frames').appendChild(f);
         await new Promise((r) => { f.onload = r; });
         try { await f.contentDocument.fonts.ready; } catch (e) {}
