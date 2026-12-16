@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>네 앱 틀 맞춤 점검</title>
+<style>body{font:12px/1.45 ui-monospace,monospace;margin:8px}#out{white-space:pre}iframe{border:1px solid #ccc;display:inline-block;vertical-align:top;margin:4px;background:#fff}</style>
+</head><body>
+<div id="out">running…</div>
+<div id="frames"></div>
+<script>
+/* 스콜라·렉시오·피낙스의 머리말·검색창·날씨 카드·하단바 크기와 자리를 같은 너비에서 나란히 재요.
+   ?b=브랜치(기본 main)  ?w=390,1366  ?page=home|other  ?show=1(화면도 남김)
+   앱 파일은 raw.githubusercontent.com 에서 읽어 와서 같은 가짜 내용(시계·날씨·탭)으로 그려요. 로그인·서버 없이 틀만 봐요. */
+const qs = new URLSearchParams(location.search);
+const BR = qs.get('b') || 'main';
+const RAW = (repo, f, br) => `https://raw.githubusercontent.com/kukule12-cyber/${repo}/${br || BR}/${f}?t=${Date.now()}`;
+const WIDTHS = (qs.get('w') || '320,360,390,430,600,768,1024,1366,1920').split(',').map(Number);
+const PAGES = (qs.get('page') || 'home,other').split(',');
+const IC = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/></svg>';
+const LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="5"/></svg>';
+const WX = '<div class="wx"><div class="wx-top"><svg class="wx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="5"/></svg><b class="wx-t">12°</b></div><div class="wx-d">고흥 · 맑음</div><div class="wx-r"><span>' + IC + '14°</span><span>' + IC + '3°</span><span>' + IC + '20%</span></div></div>';
+const HERO = '<section class="hero"><div class="hero-l"><div class="clock" id="hClock">16:41</div><div class="dt" id="hDate">2026년 12월 16일 수요일</div><div class="hi" id="hHi">좋은 오후예요, 김동규 선생님</div></div><div id="hWx">' + WX + '</div></section>';
+const WIDE = '<button class="sbar wide" data-act="search" data-search aria-label="검색">' + IC + '<span class="sbar-t">검색</span><kbd>Ctrl K</kbd></button>';
+const TILE = '<section class="tile"><b>카드</b><p>내용</p></section>';
+const APPS = [
+  { id: 'schola', repo: 'schola365', css: ['app.css'], home: 'pg-home' },
+  { id: 'lexio', repo: 'lexio365', css: [], home: 'pg-home' },
+  { id: 'pinax', repo: 'pinax365', css: [], home: 'pg-home' },
+];
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function build(app) {
+  const br = qs.get(app.id) || BR;
+  const src = await (await fetch(RAW(app.repo, 'index.html', br))).text();
+  const doc = new DOMParser().parseFromString(src, 'text/html');
+  let css = Array.from(doc.querySelectorAll('style')).map((s) => s.textContent).join('\n');
+  for (const f of app.css) css = (await (await fetch(RAW(app.repo, f, br))).text()) + '\n' + css;
+  const links = Array.from(doc.querySelectorAll('head link[rel=stylesheet]')).filter((l) => /^https?:/.test(l.getAttribute('href'))).map((l) => l.outerHTML).join('');
+  const hdr = doc.querySelector('.hdr').cloneNode(true);
+  const row = doc.querySelector('.sbar-row');
+  const tabbar = doc.querySelector('.tabbar').cloneNode(true);
+  if (!tabbar.children.length) tabbar.innerHTML = ['home', 'a', 'b', 'c', 'd'].map((g, i) => `<button class="tab${i ? '' : ' on'}" data-go="${g}" aria-label="${g}">${IC}</button>`).join('');
+  else { tabbar.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('on', i === 0)); }
+  const fix = (el) => { el.querySelectorAll('[data-i]').forEach((s) => { s.outerHTML = IC; }); el.querySelectorAll('[data-logo]').forEach((s) => { s.outerHTML = LOGO; }); return el; };
+  fix(hdr); fix(tabbar);
+  hdr.querySelectorAll('[hidden]').forEach((e) => e.removeAttribute('hidden'));
+  const me = hdr.querySelector('.me-b,#hdrMe'); if (me && !me.innerHTML.trim()) me.innerHTML = '<span class="av-me">김</span>';
+  const pgT = hdr.querySelector('.pg-t'); if (pgT) pgT.innerHTML = '<span>처음</span>';
+  const rowHtml = row ? fix(row.cloneNode(true)).outerHTML : '';
+  return (page) => {
+    const pageInner = (row ? '' : (page === 'home' ? WIDE : '')) + (page === 'home' ? HERO : '') + TILE + TILE;
+    const body = `<div class="main">${hdr.outerHTML}${rowHtml}<main class="page" id="page">${pageInner}</main><footer class="foot">푸터</footer></div>${tabbar.outerHTML}`;
+    return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><base href="https://raw.githubusercontent.com/kukule12-cyber/${app.repo}/${br}/"><meta name="viewport" content="width=device-width,initial-scale=1">${links}<style>${css}\n.side{display:none}</style></head><body class="${page === 'home' ? app.home : 'pg-other'} slides-on">${body}</body></html>`;
+  };
+}
+const R = (el) => { if (!el) return null; const s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden') return null; const b = el.getBoundingClientRect(); if (!b.width && !b.height) return null; return b; };
+const f1 = (n) => (n == null ? '-' : Math.round(n * 10) / 10);
+function measure(win) {
+  const d = win.document, q = (s) => d.querySelector(s), m = {};
+  const hdr = R(q('.hdr')), brand = R(q('.hdr .top-brand')), bsvg = R(q('.hdr .top-brand svg')), tbn = q('.hdr .tb-n');
+  m.hdrH = f1(hdr && hdr.height);
+  m.brand = brand ? `${f1(brand.left)},${f1(brand.top)} ${f1(brand.width)}x${f1(brand.height)}` : '-';
+  m.logo = bsvg ? f1(bsvg.width) : '-';
+  m.tbn = tbn && R(tbn) ? f1(parseFloat(win.getComputedStyle(tbn).fontSize)) : '-';
+  const hs = R(q('.hdr .sbar.hs')); m.hsH = hs ? f1(hs.height) : '-';
+  const sIc = Array.from(d.querySelectorAll('.hdr [data-act=search].m-only,.hdr .btn.m-only[data-search]')).map(R).filter(Boolean); m.srchIcon = sIc.length;
+  const wide = Array.from(d.querySelectorAll('.sbar.wide')).map(R).filter(Boolean)[0];
+  m.wide = wide ? `y${f1(wide.top - (hdr ? hdr.bottom : 0))} x${f1(wide.left)} ${f1(wide.width)}x${f1(wide.height)}` : '-';
+  const hero = R(q('.hero')), page = q('.page');
+  if (hero) {
+    const hs2 = win.getComputedStyle(q('.hero'));
+    m.hero = `y${f1(hero.top - (hdr ? hdr.bottom : 0))} x${f1(hero.left)} ${f1(hero.width)}x${f1(hero.height)} pad${f1(parseFloat(hs2.paddingTop))}/${f1(parseFloat(hs2.paddingLeft))}`;
+    const wx = R(q('.wx')), ic = R(q('.wx-ic')), t = q('.wx-t'), wr = R(q('.wx-r'));
+    m.wx = wx ? `${f1(wx.width)}x${f1(wx.height)} r${f1(hero.right - wx.right)} ic${ic ? f1(ic.width) : '-'} t${t ? f1(parseFloat(win.getComputedStyle(t).fontSize)) : '-'} rows${wr ? 'y' : 'n'}` : '-';
+    const clock = R(q('.clock')); m.clock = clock ? f1(parseFloat(win.getComputedStyle(q('.clock')).fontSize)) : '-';
+    // 시간 칸과 날씨 칸 겹침
+    const hl = R(q('.hero-l')); m.heroOv = hl && wx && hl.right > wx.left + 0.5 ? 'OVERLAP' : 'ok';
+  } else { m.hero = '-'; m.wx = '-'; m.clock = '-'; m.heroOv = '-'; }
+  const firstTile = R(q('.page .tile')); m.tileY = firstTile ? f1(firstTile.top - (hdr ? hdr.bottom : 0)) : '-';
+  const tb = R(q('.tabbar'));
+  if (tb) {
+    const tabs = Array.from(d.querySelectorAll('.tabbar .tab')).map(R).filter(Boolean);
+    const ic = R(q('.tabbar .tab .ic')), on = q('.tabbar .tab.on'), dot = on ? win.getComputedStyle(on, '::after') : null;
+    m.tab = `${f1(tb.height)} tabH${tabs[0] ? f1(tabs[0].height) : '-'} ic${ic ? f1(ic.width) : '-'} icY${ic && tabs[0] ? f1(ic.top - tabs[0].top) : '-'} dot${dot ? dot.top + '/' + dot.bottom : '-'}`;
+  } else m.tab = '-';
+  // 머리말 안 겹침
+  const kids = hdr ? Array.from(q('.hdr').children).map((e) => [e, R(e)]).filter((x) => x[1]) : [];
+  let ov = 0; for (let i = 0; i < kids.length; i++) for (let j = i + 1; j < kids.length; j++) { const a = kids[i][1], b = kids[j][1]; if (a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) ov++; }
+  m.hdrOv = ov ? 'OVERLAP' + ov : 'ok';
+  m.hscroll = d.documentElement.scrollWidth > win.innerWidth + 0.5 ? 'HSCROLL' : 'ok';
+  return m;
+}
+(async () => {
+  const out = document.getElementById('out');
+  try {
+    const builders = {}; for (const a of APPS) builders[a.id] = await build(a);
+    const lines = ['branch ' + BR + '  (' + APPS.map((a) => a.id + '@' + (qs.get(a.id) || BR)).join(' ') + ')'];
+    let diffs = 0, bad = 0;
+    for (const page of PAGES) for (const w of WIDTHS) {
+      const res = {};
+      for (const a of APPS) {
+        const f = document.createElement('iframe'); f.width = w; f.height = 700; f.srcdoc = builders[a.id](page);
+        document.getElementById('frames').appendChild(f);
+        await new Promise((r) => { f.onload = r; });
+        try { await f.contentDocument.fonts.ready; } catch (e) {}
+        await wait(300);
+        res[a.id] = measure(f.contentWindow);
+        if (!qs.get('show')) f.remove();
+      }
+      lines.push(`\n== ${page} ${w}px`);
+      const keys = Object.keys(res[APPS[0].id]);
+      for (const k of keys) {
+        const vals = APPS.map((a) => String(res[a.id][k]));
+        const same = vals.every((v) => v === vals[0]);
+        const flag = /OVERLAP|HSCROLL/.test(vals.join()) ? ' !!' : same ? '' : ' ≠';
+        if (!same) diffs++; if (/OVERLAP|HSCROLL/.test(vals.join())) bad++;
+        lines.push(`${k.padEnd(9)}${flag.padEnd(4)}` + APPS.map((a, i) => a.id + ': ' + vals[i]).join(' | '));
+      }
+    }
+    lines.splice(1, 0, `DIFF ${diffs}  BAD ${bad}`);
+    out.textContent = lines.join('\n');
+  } catch (e) { out.textContent = 'ERROR ' + (e.stack || e); }
+})();
+</script>
+</body></html>
