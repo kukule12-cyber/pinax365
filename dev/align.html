@@ -23,11 +23,14 @@ const APPS = [
   { id: 'schola', repo: 'schola365', css: ['app.css'], home: 'pg-home' },
   { id: 'lexio', repo: 'lexio365', css: [], home: 'pg-home' },
   { id: 'pinax', repo: 'pinax365', css: [], home: 'pg-home' },
-];
+  { id: 'opus', repo: 'pinax365', file: qs.get('opusf') || 'dev/opus.html', br: 'align-ui', css: [], home: 'pg-home in-app', other: 'in-app', opus: true },
+].filter((a) => !qs.get('apps') || qs.get('apps').split(',').includes(a.id));
+// 오퍼스 '지금' 카드: 실제 화면과 같은 짜임(시계·날짜·상태 + 날씨, 아래에 다음 교시)
+const OPUS_HERO = '<article class="tile hero" id="tNow"><div class="now-l has-wx">' + WX + '<div class="lbl">지금</div><div class="clock">16:41</div><div class="now-date">2026년 12월 16일 수요일</div><div class="now-st"><b>방과 후</b></div></div></article>';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 async function build(app) {
-  const br = qs.get(app.id) || BR;
-  const src = await (await fetch(RAW(app.repo, 'index.html', br))).text();
+  const br = app.br || qs.get(app.id) || BR;
+  const src = await (await fetch(RAW(app.repo, app.file || 'index.html', br))).text();
   const doc = new DOMParser().parseFromString(src, 'text/html');
   let css = Array.from(doc.querySelectorAll('style')).map((s) => s.textContent).join('\n');
   for (const f of app.css) css = (await (await fetch(RAW(app.repo, f, br))).text()) + '\n' + css;
@@ -37,16 +40,18 @@ async function build(app) {
   const tabbar = doc.querySelector('.tabbar').cloneNode(true);
   if (!tabbar.children.length) tabbar.innerHTML = ['home', 'a', 'b', 'c', 'd'].map((g, i) => `<button class="tab${i ? '' : ' on'}" data-go="${g}" aria-label="${g}">${IC}</button>`).join('');
   else { tabbar.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('on', i === 0)); }
-  const fix = (el) => { el.querySelectorAll('[data-i]').forEach((s) => { s.outerHTML = IC; }); el.querySelectorAll('[data-logo]').forEach((s) => { s.outerHTML = LOGO; }); return el; };
+  const fix = (el) => { el.querySelectorAll('[data-i],[data-ic]').forEach((s) => { s.outerHTML = IC; }); el.querySelectorAll('[data-logo]').forEach((s) => { s.outerHTML = LOGO; }); return el; };
   fix(hdr); fix(tabbar);
+  hdr.querySelectorAll('#verBadge,#testBadge').forEach((e) => e.remove());
   hdr.querySelectorAll('[hidden]').forEach((e) => e.removeAttribute('hidden'));
   const me = hdr.querySelector('.me-b,#hdrMe'); if (me && !me.innerHTML.trim()) me.innerHTML = '<span class="av-me">김</span>';
   const pgT = hdr.querySelector('.pg-t'); if (pgT) pgT.innerHTML = '<span>처음</span>';
   const rowHtml = row ? fix(row.cloneNode(true)).outerHTML : '';
   return (page) => {
-    const pageInner = (row ? '' : (page === 'home' ? WIDE : '')) + (page === 'home' ? HERO : '') + TILE + TILE;
-    const body = `<div class="main">${hdr.outerHTML}${rowHtml}<main class="page" id="page">${pageInner}</main><footer class="foot">푸터</footer></div>${tabbar.outerHTML}`;
-    return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><base href="https://raw.githubusercontent.com/kukule12-cyber/${app.repo}/${br}/"><meta name="viewport" content="width=device-width,initial-scale=1">${links}<style>${css}\n.side{display:none}html{scrollbar-width:none}::-webkit-scrollbar{display:none}</style></head><body class="${page === 'home' ? app.home : 'pg-other'} slides-on">${body}</body></html>`;
+    const pageInner = (row ? '' : (page === 'home' ? WIDE : '')) + (page === 'home' ? (app.opus ? OPUS_HERO : HERO) : '') + TILE + TILE;
+    const pg = app.opus ? `<section class="page${page === 'home' ? ' p-home' : ''}" id="page">${pageInner}</section>` : `<main class="page" id="page">${pageInner}</main>`;
+    const body = `<div class="main">${hdr.outerHTML}${rowHtml}${pg}<footer class="foot">푸터</footer></div>${tabbar.outerHTML}`;
+    return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><base href="https://raw.githubusercontent.com/kukule12-cyber/${app.repo}/${br}/"><meta name="viewport" content="width=device-width,initial-scale=1">${links}<style>${css}\n.side{display:none}html{scrollbar-width:none}::-webkit-scrollbar{display:none}</style></head><body class="${page === 'home' ? app.home : 'pg-other ' + (app.other || '')} slides-on">${body}</body></html>`;
   };
 }
 const R = (el) => { if (!el) return null; const s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden') return null; const b = el.getBoundingClientRect(); if (!b.width && !b.height) return null; return b; };
@@ -59,7 +64,7 @@ function measure(win) {
   m.logo = bsvg ? f1(bsvg.width) : '-';
   m.tbn = tbn && R(tbn) ? f1(parseFloat(win.getComputedStyle(tbn).fontSize)) : '-';
   const hs = R(q('.hdr .sbar.hs')); m.hsH = hs ? f1(hs.height) : '-';
-  const sIc = Array.from(d.querySelectorAll('.hdr [data-act=search].m-only,.hdr .btn.m-only[data-search]')).map(R).filter(Boolean); m.srchIcon = sIc.length;
+  const sIc = Array.from(d.querySelectorAll('.hdr [data-act=search].m-only,.hdr .btn.m-only[data-search],.hdr .hs-m')).map(R).filter(Boolean); m.srchIcon = sIc.length;
   const wide = Array.from(d.querySelectorAll('.sbar.wide')).map(R).filter(Boolean)[0];
   m.wide = wide ? `y${f1(wide.top - (hdr ? hdr.bottom : 0))} x${f1(wide.left)} ${f1(wide.width)}x${f1(wide.height)}` : '-';
   const hero = R(q('.hero')), page = q('.page');
@@ -70,7 +75,7 @@ function measure(win) {
     m.wx = wx ? `${f1(wx.width)}x${f1(wx.height)} r${f1(hero.right - wx.right)} ic${ic ? f1(ic.width) : '-'} t${t ? f1(parseFloat(win.getComputedStyle(t).fontSize)) : '-'} rows${wr ? 'y' : 'n'}` : '-';
     const clock = R(q('.clock')); m.clock = clock ? f1(parseFloat(win.getComputedStyle(q('.clock')).fontSize)) : '-';
     // 시간 칸과 날씨 칸 겹침
-    const hl = R(q('.hero-l')); m.heroOv = hl && wx && hl.right > wx.left + 0.5 ? 'OVERLAP' : 'ok';
+    const hl = R(q('.hero-l')) || R(q('.now-l .clock')); m.heroOv = hl && wx && hl.right > wx.left + 0.5 ? 'OVERLAP' : 'ok';
   } else { m.hero = '-'; m.wx = '-'; m.clock = '-'; m.heroOv = '-'; }
   const firstTile = R(q('.page .tile')); m.tileY = firstTile ? f1(firstTile.top - (hdr ? hdr.bottom : 0)) : '-';
   const tb = R(q('.tabbar'));
