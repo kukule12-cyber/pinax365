@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--
-  pinax365 — 학생 산출물 보드 · 버전: 2.2.0
+  pinax365 — 학생 산출물 보드 · 버전: 2.2.1
   제작자: 김동규 (kukule12@gmail.com) · © 2026 김동규. All rights reserved.
   schola365·lexio365와 같은 틀·디자인 토큰, 보라, 고리 네 조각 (네 번째 앱)
 -->
@@ -18,10 +18,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="pinax365">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest?v=220">
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=220">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=220">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=220">
+<link rel="manifest" href="manifest.webmanifest?v=221">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=221">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=221">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=221">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" href="wordmark.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -1077,7 +1077,7 @@ function paintClock(){
 setInterval(paintClock,10000);
 /* ───────── 서버 연결 ───────── */
 const API=window.PINAX_API||'https://script.google.com/macros/s/AKfycbxoDjqjadm1zFpDmb9g_oq6W8dhMESMpYuFyihNEoyZiInNn6Lcnb7hPYiQzegY6hHPYQ/exec';
-const APP_VERSION='2.2.0';
+const APP_VERSION='2.2.1';
 const ST={get:k=>{try{return localStorage.getItem(k)??sessionStorage.getItem(k)}catch(e){return null}},
  set:(k,v,keep=true)=>{try{(keep?localStorage:sessionStorage).setItem(k,v)}catch(e){}},
  del:k=>{try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}}};
@@ -2197,7 +2197,12 @@ if(qs.get('t'))enterStudent(qs.get('t'));
 else if(qs.get('b'))enterStudent(qs.get('b'));
 else if(TOK)enterTeacher();
 else showLogin('in');
-if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=220').catch(()=>{}))}
+/* 새 버전을 배포하면: 서비스워커를 늘 새로 확인하고, 새 것이 자리 잡으면 화면을 한 번 새로 불러와요 */
+if('serviceWorker' in navigator){
+ const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW||reloaded)return;if(OVS.length||$('present').classList.contains('open'))return;reloaded=true;location.reload()});
+ addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=221',{updateViaCache:'none'}).then(reg=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{}));
+}
 </script>
 </body>
 </html>
